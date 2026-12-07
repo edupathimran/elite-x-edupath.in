@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELITE STUDY | Admin Panel</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <style>
+        :root[data-theme="dark"] {
+            --bg: #07070a; --card: #121218; --card-2: #191924;
+            --text: #fff; --muted: #9ca3af; --gold: #D4AF37; --gold-light: #F9E076;
+            --border: rgba(212,175,55,0.25);
+        }
+        :root[data-theme="light"] {
+            --bg: #f3f5f9; --card: #ffffff; --card-2: #eef2f7;
+            --text: #111827; --muted: #4b5563; --gold: #b48608; --gold-light: #8a6400;
+            --border: rgba(15,23,42,0.14);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body, .card, input, select, .sec-btn, .course-item, .portal-pill-row { transition: background-color 0.15s ease, color 0.15s ease; }
+        :root[data-theme="dark"] {
+            --texture:
+                radial-gradient(at 12% 8%, rgba(212, 175, 55, 0.14) 0px, transparent 46%),
+                radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.14) 0px, transparent 44%),
+                radial-gradient(rgba(212, 175, 55, 0.10) 1px, transparent 1px);
+        }
+        :root[data-theme="light"] {
+            --texture:
+                radial-gradient(at 10% 6%, rgba(79, 70, 229, 0.10) 0px, transparent 46%),
+                radial-gradient(at 90% 10%, rgba(180, 134, 8, 0.10) 0px, transparent 44%),
+                radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+        }
+        body {
+            background-color: var(--bg);
+            background-image: var(--texture);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
+            /* smooth scroll */
+            color: var(--text);
+            padding: 18px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            contain: content;
+        }
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+        .header h1 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 19px; line-height: 1.3; }
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
+        .card h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 15px; line-height: 1.35; }
+        input, select { width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 9px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); font-size: 13px; }
+        button.gold-btn { width: 100%; padding: 11px 14px; border-radius: 9px; border: none; background: linear-gradient(135deg, #F9E076, #D4AF37); color: #000; font-weight: 700; cursor: pointer; font-size: 13px; }
+        button.gold-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .sec-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .del-btn { background: #dc2626; color: #fff; border: none; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 11px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--gold); }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+        .on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+        .off { background: #6b7280; }
+        .pbar { width: 100%; height: 10px; background: var(--card-2); border-radius: 8px; overflow: hidden; display: none; margin-top: 8px; border: 1px solid var(--border); }
+        .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #D4AF37, #22c55e); transition: width 0.2s ease; }
+        .msg { font-size: 12px; margin-top: 8px; font-weight: 600; line-height: 1.45; }
+        .course-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border); margin-top: 10px; }
+        .course-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .course-thumb { width: 76px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+        #ssBtn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--gold); font-weight: 700; font-size: 13px; cursor: pointer; }
+        #ssBtn.ss-on { background: #16a34a; color: #fff; }
+        #ssBtn.ss-off { background: var(--card-2); color: var(--text); }
+        .key-chip { background: var(--card-2); border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 9px; border-radius: 7px; font-size: 12px; font-family: monospace; cursor: pointer; }
+        .portal-pill-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; border-radius:9px; background:var(--card-2); border:1px solid var(--border); margin-top:7px; font-size:12.5px; }
+        .mode-switch-bar { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:10px; background:var(--card-2); padding:4px; border-radius:10px; border:1px solid var(--border); }
+        .mode-tab { border:none; background:transparent; color:var(--muted); font-weight:800; font-size:11.5px; padding:8px 6px; border-radius:8px; cursor:pointer; }
+        .mode-tab.active { background:linear-gradient(135deg, #F9E076, #D4AF37); color:#000; }
+        .parent-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(79, 70, 229, 0.14); color: #6366f1; margin-right: 5px; }
+        .warn-badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: #d97706; }
+
+        @media (max-width: 640px) {
+            body { padding: 10px 10px 36px; }
+            .card { padding: 14px; border-radius: 13px; margin-bottom: 14px !important; }
+            .header { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; }
+            .header h1 { font-size: 15px; }
+            .header-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
+            .header-actions #ssBtn { grid-column: 1 / -1; width: 100%; text-align: center; font-size: 12px; padding: 9px 10px; }
+            .header-actions .sec-btn,
+            .header-actions a { width: 100%; justify-content: center; text-align: center; font-size: 12px !important; padding: 9px 8px !important; }
+            .grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+            .card h3 { font-size: 14px; }
+            input, select { font-size: 14px; padding: 10px; }
+            .course-item { flex-direction: column; align-items: stretch; gap: 10px; }
+            .course-item-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
+            .course-item-actions .sec-btn,
+            .course-item-actions .del-btn { width: 100%; padding: 8px 6px; font-size: 11px; }
+            .live-btn-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+            .live-btn-row button:first-child { grid-column: 1 / -1; width: 100% !important; }
+            .live-btn-row button { width: 100% !important; }
+
+            .mobile-card-table thead { display: none; }
+            .mobile-card-table,
+            .mobile-card-table tbody,
+            .mobile-card-table tr,
+            .mobile-card-table td { display: block; width: 100%; }
+            .mobile-card-table tr {
+                background: var(--card-2);
+                border: 1px solid var(--border);
+                border-radius: 11px;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+            }
+            .mobile-card-table td {
+                border-bottom: 1px dashed var(--border);
+                padding: 6px 0;
+                font-size: 12.5px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                text-align: right;
+                word-break: break-word;
+            }
+            .mobile-card-table td:last-child { border-bottom: none; padding-bottom: 2px; }
+            .mobile-card-table td::before {
+                content: attr(data-label);
+                font-weight: 800;
+                font-size: 11px;
+                color: var(--gold);
+                text-align: left;
+                flex-shrink: 0;
+            }
+            .mobile-card-table td[colspan]::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <img id="adminLogoImg" src="{{ logo_url or '/static/images/elite_logo.jpg' }}" alt="Logo" onerror="this.style.display='none';" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); flex-shrink:0;">
+            <h1>ELITE STUDY — ADMIN PANEL ({{ user.full_name }})</h1>
+        </div>
+        <div class="header-actions">
+            <button type="button" onclick="toggleTheme()" class="sec-btn">
+                <i class="fas fa-moon" id="themeIcon"></i> Theme
+            </button>
+            <a href="/dashboard" style="padding:8px 14px; background:var(--card-2); color:var(--gold-light); text-decoration:none; border-radius:8px; font-weight:700; font-size:13px; border:1px solid var(--border);">Student Dashboard</a>
+            <a href="/logout" style="padding:8px 14px; background:#7f1d1d; color:#fff; text-decoration:none; border-radius:8px; font-weight:700; font-size:13px;">Logout</a>
+            <button type="button" onclick="toggleSsBlocker()" id="ssBtn" class="{{ 'ss-on' if ss_enabled else 'ss-off' }}">
+                🛡️ Screenshot Blocker: {{ 'ON' if ss_enabled else 'OFF' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+            <h3 style="margin-bottom:4px;">⚡ Render Zero-Cache & Auto-Purge Optimizer</h3>
+            <div style="font-size:12px; color:var(--muted);" id="storageInfoText">Checking server disk, 12h chat auto-purge & compressed cache...</div>
+        </div>
+        <button type="button" class="sec-btn" style="border-color:#16a34a; color:#16a34a;" onclick="purgeServerCache()">
+            <i class="fas fa-broom"></i> Purge All Cache & Compress DB
+        </button>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;" id="liveStreamCard">
+        <h3>🔴 Live Video Link, Special Portal Target & Live Banner (Dashboard & Portal Control)</h3>
+        <form id="adminLiveForm" enctype="multipart/form-data" style="margin-top:8px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+                <div>
+                    <label style="font-size:11px; color:var(--muted);">Where to Show Live (Target Portal):</label>
+                    <select name="live_course_id" id="adminLiveCourseSelect">
+                        <option value="" {% if not live_course_id %}selected{% endif %}>🌐 Only Main Dashboard Live Portal (Kisi Course Portal me nahi)</option>
+                        {% for c in courses %}
+                        <option value="{{ c.id }}" {% if live_course_id == c.id %}selected{% endif %}>🎯 Special: {{ c.title }} + Main Dashboard Live</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:11px; color:var(--muted);">Live Class Title:</label>
+                    <input type="text" name="live_stream_title" id="adminLiveTitleInput" value="{{ live_stream_title }}" placeholder="e.g. Class 10 Science Mega Live Revision">
+                </div>
+                <div>
+                    <label style="font-size:11px; color:var(--muted);">Live Video Link (YouTube Unlisted / Live / youtu.be / MP4 / M3U8):</label>
+                    <input type="text" name="live_stream_url" id="adminLiveUrlInput" value="{{ live_stream_url }}" placeholder="https://www.youtube.com/live/... ya https://youtu.be/...">
+                </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:4px;">
+                <img id="adminLiveBannerPreview" src="{{ live_stream_banner }}" alt="Live Banner" {% if not live_stream_banner %}hidden{% endif %} style="width:110px; height:62px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">
+                <div style="flex:1; min-width:210px;">
+                    <label style="font-size:11px; color:var(--muted);">Live Banner Image (Optional — Dashboard Live Portal & Selected Tab par dikhega):</label>
+                    <input type="file" name="live_banner" id="adminLiveBannerInput" accept="image/*" style="margin-bottom:0;">
+                </div>
+            </div>
+
+            <div class="live-btn-row" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px;">
+                <button type="submit" class="gold-btn" id="saveLiveUrlBtn" style="width:auto; padding:10px 18px;">Save Live Title, Banner & Go Live</button>
+                <button type="button" class="sec-btn" onclick="removeLiveBannerOnly()">Remove Live Banner</button>
+                <button type="button" class="del-btn" style="padding:9px 14px;" onclick="clearAdminLiveStream()">Turn Off Main Live</button>
+            </div>
+        </form>
+        <p id="adminLiveMsg" class="msg"></p>
+        <div id="activePortalLivesWrap" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;" id="siteLogoCard">
+        <h3>🖼️ Site Logo (Add / Change Logo)</h3>
+        <form id="logoUploadForm" enctype="multipart/form-data" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:8px;">
+            <img id="logoPreviewThumb" src="{{ logo_url or '/static/images/elite_logo.jpg' }}" alt="Current Logo" onerror="this.style.display='none';" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold);">
+            <input type="file" name="logo" id="logoFileInput" accept="image/*" required style="flex:1; min-width:200px; margin-bottom:0;">
+            <button type="submit" class="gold-btn" style="width:auto; padding:10px 18px;">Save / Add Logo</button>
+        </form>
+        <p id="logoUploadMsg" class="msg"></p>
+    </div>
+
+    
+    <div class="card" style="margin-bottom:22px;" id="keyGenLinkCard">
+        <h3>🔑 Key Generate Website Link (Dashboard Button Control)</h3>
+        <form id="keyGenLinkForm" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px;">
+            <input type="text" name="key_generate_url" id="adminKeyGenUrlInput" value="{{ key_generate_url or '' }}" placeholder="https://your-key-generator-website.com" style="flex:1; min-width:230px; margin-bottom:0;" required>
+            <button type="submit" class="gold-btn" id="saveKeyGenUrlBtn" style="width:auto; padding:10px 18px;">Save Key Generate Link</button>
+            <button type="button" class="del-btn" style="padding:10px 14px;" onclick="clearKeyGenLink()">Remove Link</button>
+        </form>
+        <p id="keyGenLinkMsg" class="msg"></p>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;" id="revenueCard">
+        <h3>💰 Ad-Key Revenue & Self-Serve Stats</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-top:8px; font-size:13px;">
+            <div style="background:var(--card-2); padding:10px; border-radius:9px; border:1px solid var(--border);">Ad Keys Generated: <strong id="revAdKeysCount">0</strong></div>
+            <div style="background:var(--card-2); padding:10px; border-radius:9px; border:1px solid var(--border);">Estimated Revenue: <strong style="color:#16a34a;">₹<span id="revTotalAmount">0.00</span></strong></div>
+            <div style="background:var(--card-2); padding:10px; border-radius:9px; border:1px solid var(--border);">Per Key Reward: <strong>₹<span id="revPerKey">2.50</span></strong></div>
+            <div style="background:var(--card-2); padding:10px; border-radius:9px; border:1px solid var(--border);">Daily Limit: <strong id="revDailyLimit">3</strong>/user</div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin-bottom:0;" id="keysSummaryHeading">🔑 Access Keys (Total: {{ keys_stats.total or 0 }} | Used: {{ keys_stats.used or 0 }}) • 30h Validity</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="/api/admin/download_keys_txt" class="sec-btn" style="border-color:#16a34a; color:#16a34a;">
+                    <i class="fas fa-file-download"></i> Download Keys (.txt)
+                </a>
+                <button type="button" onclick="generateMoreKeys()" id="genKeysBtn" class="sec-btn" style="border-color:var(--gold); color:var(--gold-light);">
+                    <i class="fas fa-key"></i> Ensure 10,000 Keys Pool
+                </button>
+            </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;" id="sampleKeysList">
+            {% for k in sample_keys %}
+            <span class="key-chip" title="Click to copy" onclick="copyKeyText('{{ k.key_code }}')">{{ k.key_code }}</span>
+            {% endfor %}
+        </div>
+        <p id="keysMsg" class="msg"></p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>1. Add / Manage Course Banner (Science → Phy/Chem/Bio & SST → History/Civics/Geo/Eco)</h3>
+            <form id="courseForm" method="POST" action="/admin/add_course" enctype="multipart/form-data">
+                <label style="font-size:11px; color:var(--muted);">Course Category (Class / Exam):</label>
+                <select name="category" id="courseCategorySelect" required>
+                    <option value="class_10">Class 10 (Science → Phy, Chem, Bio | SST → History, Civics, Geo, Eco + Latest CBSE Chapters)</option>
+                    <option value="class_11">Class 11</option>
+                    <option value="class_12">Class 12</option>
+                    <option value="jee">JEE (Main & Advanced)</option>
+                    <option value="neet">NEET (UG)</option>
+                </select>
+                <input type="text" name="title" placeholder="Course Title (e.g. Class 10 Udaan Batch 2027)" required>
+                <input type="text" name="description" value="Complete learning batch • Latest CBSE Syllabus" placeholder="Short Info" required>
+                <input type="text" name="tag" value="New" placeholder="Tag (e.g. New / FREE)">
+                <input type="text" name="validity" value="30 Mar 2027" placeholder="Validity (e.g. 30 Mar 2027)">
+                <label style="font-size:11px; color:var(--muted);">Banner Photo:</label>
+                <input type="file" name="banner" accept="image/*" required>
+                <button type="submit" class="gold-btn">+ Publish Course & Auto-Create CBSE Portals</button>
+                <p id="courseMsg" class="msg"></p>
+            </form>
+
+            <div style="margin-top:16px;">
+                <h4 style="color:var(--gold); font-size:13px; margin-bottom:6px;">Active Courses & Banners</h4>
+                {% for c in courses %}
+                <div class="course-item" id="courseRow_{{ c.id }}">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                        <img src="{{ c.banner_path }}" alt="{{ c.title }}" class="course-thumb" loading="lazy" decoding="async" onerror="this.style.display='none';">
+                        <div style="min-width:0;">
+                            <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.title }}</div>
+                            <div style="font-size:11px; color:var(--muted);">{{ (c.category or 'class_10')|replace('_', ' ')|upper }} • {{ c.tag }} • {{ c.validity }}</div>
+                        </div>
+                    </div>
+                    <div class="course-item-actions">
+                        <button type="button" class="sec-btn"
+                            data-id="{{ c.id }}"
+                            data-title="{{ c.title|e }}"
+                            data-desc="{{ (c.description or '')|e }}"
+                            data-tag="{{ (c.tag or 'New')|e }}"
+                            data-validity="{{ (c.validity or '30 Mar 2027')|e }}"
+                            onclick="openEditBannerModal(this)">Edit Banner</button>
+                        <button type="button" class="del-btn" data-id="{{ c.id }}" data-title="{{ c.title|e }}" onclick="deleteCourse(Number(this.dataset.id), this.dataset.title)">Delete Course</button>
+                    </div>
+                </div>
+                {% else %}
+                <p style="font-size:12px; color:var(--muted); margin-top:8px;">Abhi koi course add nahi hua hai.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>2. Add Lecture / DPP / PDF (YouTube Unlisted Link OR Video File)</h3>
+            <form id="uploadForm">
+                <select name="course_id" id="courseSelect" onchange="filterSubjects()" required>
+                    <option value="">-- 1. Course Chunein --</option>
+                    {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.title }}</option>
+                    {% endfor %}
+                </select>
+
+                <select name="subject_id" id="subjectSelect" onchange="filterChapters()" required>
+                    <option value="">-- 2. Subject Portal Chunein --</option>
+                    {% for s in subjects %}
+                    <option value="{{ s.id }}" data-course="{{ s.course_id }}">
+                        {{ s.course_title }} → {% if s.parent_subject %}[{{ s.parent_subject }}] {% endif %}{{ s.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <select name="chapter_id" id="chapterSelect" required>
+                    <option value="">-- 3. CBSE Chapter Chunein --</option>
+                    {% for ch in chapters %}
+                    <option value="{{ ch.id }}" data-subject="{{ ch.subject_id }}">{{ ch.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div>
+                        <label style="font-size:11px; color:var(--muted);">Content Type:</label>
+                        <select name="material_type" id="materialTypeSelect">
+                            <option value="lecture">🎥 Video Lecture</option>
+                            <option value="dpp">📝 DPP Sheet (PDF)</option>
+                            <option value="pdf">📄 Class Notes (PDF)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:11px; color:var(--muted);">Duration / Label:</label>
+                        <input type="text" name="duration" id="durationInput" value="" placeholder="e.g. 45m 20s ya HD">
+                    </div>
+                </div>
+
+                <input type="text" name="title" placeholder="Lecture / DPP Title (e.g. L1: Chemical Reactions)" required>
+
+                <div class="mode-switch-bar">
+                    <button type="button" class="mode-tab active" id="tabLinkMode" onclick="switchUploadMode('link')">🔗 YouTube / Drive Link (0 MB Storage)</button>
+                    <button type="button" class="mode-tab" id="tabFileMode" onclick="switchUploadMode('file')">📁 Direct File Upload</button>
+                </div>
+
+                <div id="linkModeFields">
+                    <label style="font-size:11px; color:var(--muted);">YouTube Unlisted / Live / Video Link:</label>
+                    <input type="text" name="video_link" id="videoLinkInput" placeholder="https://youtu.be/... ya https://www.youtube.com/watch?v=...">
+                    <label style="font-size:11px; color:var(--muted);">PDF / DPP Link (Google Drive / Direct PDF URL — Optional):</label>
+                    <input type="text" name="pdf_link" id="pdfLinkInput" placeholder="https://drive.google.com/file/d/.../view">
+                    <label style="font-size:11px; color:var(--muted);">Custom Thumbnail Link (Optional — YT auto-loads):</label>
+                    <input type="text" name="thumb_link" id="thumbLinkInput" placeholder="https://...">
+                </div>
+
+                <div id="fileModeFields" style="display:none;">
+                    <label style="font-size:11px; color:var(--muted);">Lecture Video File (MP4, MKV, WebM — Auto-Resume):</label>
+                    <input type="file" name="video" id="videoInput" accept="video/*,.mkv,.avi,.mov,.flv,.wmv,.ts,.3gp">
+                    <div id="videoSizeHint" style="font-size:11px; color:var(--muted); margin:-6px 0 10px;"></div>
+                </div>
+
+                <label style="font-size:11px; color:var(--muted);">Or Attach PDF File Directly (Optional):</label>
+                <input type="file" name="pdf" accept="application/pdf">
+                <label style="font-size:11px; color:var(--muted);">Or Attach Thumbnail Image (Optional):</label>
+                <input type="file" name="thumbnail" accept="image/*">
+
+                <button type="submit" id="uploadBtn" class="gold-btn">Publish Lecture / DPP / PDF</button>
+                <div class="pbar" id="pbar"><div class="pfill" id="pfill"></div></div>
+                <p id="upMsg" class="msg" style="color:var(--gold-light);"></p>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>3. Manage Syllabus Portals (Add / Safe Delete Subject & Chapter)</h3>
+            <form method="POST" action="/admin/add_subject" id="addSubjectPortalForm" style="margin-bottom:12px;">
+                <input type="hidden" name="is_new_portal" value="1">
+                <input type="hidden" name="is_custom" value="1">
+                <select name="course_id" required>
+                    <option value="">-- Course Chunein (New Subject Portal) --</option>
+                    {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.title }}</option>
+                    {% endfor %}
+                </select>
+                <select name="parent_subject">
+                    <option value="">-- Main Parent Portal (Optional: Standalone) --</option>
+                    <option value="Science">Science (Physics / Chemistry / Biology ke andar)</option>
+                    <option value="Social Science (SST)">Social Science (SST) (History / Civics / Geography / Economics ke andar)</option>
+                </select>
+                <input type="text" name="name" placeholder="Core Subject Name (e.g. History / Physics / Sanskrit)" required>
+                <button type="submit" class="gold-btn">+ Add Subject Portal</button>
+            </form>
+
+            <form method="POST" action="/admin/add_chapter" style="margin-bottom:14px;">
+                <select name="subject_id" required>
+                    <option value="">-- Subject Portal Chunein (New Chapter) --</option>
+                    {% for s in subjects %}
+                    <option value="{{ s.id }}">{{ s.course_title }} → {% if s.parent_subject %}[{{ s.parent_subject }}] {% endif %}{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="name" placeholder="New Chapter Name (e.g. Ch 6: Extra Practice)" required>
+                <button type="submit" class="gold-btn">+ Add Chapter</button>
+            </form>
+
+            <h4 style="color:var(--gold); font-size:12.5px; margin-bottom:6px;">📌 Main Subject Portals (Delete Locked — Protected)</h4>
+            <div style="max-height:140px; overflow-y:auto; padding-right:2px; margin-bottom:10px;">
+                {% set main_count = namespace(val=0) %}
+                {% for s in subjects %}
+                    {% if not s.is_custom and not s.is_new_portal %}
+                        {% set main_count.val = main_count.val + 1 %}
+                        <div class="portal-pill-row" id="mainSubjRow_{{ s.id }}">
+                            <div style="min-width:0;">
+                                <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    {% if s.parent_subject %}<span class="parent-tag">{{ s.parent_subject }}</span>{% endif %}{{ s.name }}
+                                </div>
+                                <div style="font-size:10.5px; color:var(--muted);">{{ s.course_title }} • {{ s.chapter_count }} Ch • {{ s.material_count }} Items</div>
+                            </div>
+                            <span style="font-size:10.5px; font-weight:700; color:var(--muted); padding:4px 8px; border-radius:6px; background:var(--card); border:1px solid var(--border); flex-shrink:0;">🔒 Protected</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                {% if main_count.val == 0 %}
+                <p style="font-size:11.5px; color:var(--muted);">Koi main portal nahi hai.</p>
+                {% endif %}
+            </div>
+
+            <h4 style="color:var(--gold); font-size:12.5px; margin-bottom:6px;">🗑️ New Created Portals (Sirf Yeh Delete Ho Sakte Hain)</h4>
+            <div style="max-height:160px; overflow-y:auto; padding-right:2px;" id="newPortalsList">
+                {% set new_count = namespace(val=0) %}
+                {% for s in subjects %}
+                    {% if s.is_custom or s.is_new_portal %}
+                        {% set new_count.val = new_count.val + 1 %}
+                        <div class="portal-pill-row" id="subjRow_{{ s.id }}">
+                            <div style="min-width:0;">
+                                <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    <span class="parent-tag" style="background:rgba(22,163,74,0.15); color:#16a34a;">NEW PORTAL</span>
+                                    {% if s.parent_subject %}<span class="parent-tag">{{ s.parent_subject }}</span>{% endif %}{{ s.name }}
+                                </div>
+                                <div style="font-size:10.5px; color:var(--muted);">{{ s.course_title }} • {{ s.chapter_count }} Ch • {{ s.material_count }} Items</div>
+                            </div>
+                            <button type="button" class="del-btn" data-id="{{ s.id }}" data-name="{{ s.name|e }}" onclick="deleteSubjectPortal(Number(this.dataset.id), this.dataset.name)">Delete Portal</button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                {% if new_count.val == 0 %}
+                <p style="font-size:11.5px; color:var(--muted);" id="noNewPortalsMsg">Abhi koi new portal create nahi hua hai. Upar se new portal create karne par yahan delete option aayega.</p>
+                {% endif %}
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <input type="text" id="notifTitle" placeholder="Notification Title">
+                <input type="text" id="notifMsg" placeholder="Broadcast message...">
+                <button type="button" onclick="sendNotification()" class="gold-btn">Send Notification Bell</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <h3 style="margin-bottom:0;">📚 Syllabus Chapters Manager (Safe Single-Chapter Delete)</h3>
+            <select id="filterChapterManageSubj" onchange="filterManagedChapters()" style="width:auto; min-width:240px; margin-bottom:0;">
+                <option value="">All Subject Portals ({{ chapters|length }} Chapters)</option>
+                {% for s in subjects %}
+                <option value="{{ s.id }}">{{ s.course_title }} → {% if s.parent_subject %}[{{ s.parent_subject }}] {% endif %}{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="table-wrap" style="max-height:300px; overflow-y:auto;">
+            <table class="mobile-card-table">
+                <thead>
+                    <tr><th>Course → Portal</th><th>Chapter Name</th><th>Items</th><th>Safe Delete</th></tr>
+                </thead>
+                <tbody id="chaptersManageBody">
+                    {% for ch in chapters %}
+                    <tr id="chRow_{{ ch.id }}" data-subj="{{ ch.subject_id }}">
+                        <td data-label="Portal"><span><strong>{{ ch.course_title }}</strong> → {% if ch.parent_subject %}[{{ ch.parent_subject }}] {% endif %}<span style="color:var(--gold);">{{ ch.subject_name }}</span></span></td>
+                        <td data-label="Chapter">{{ ch.name }}</td>
+                        <td data-label="Items">{{ ch.material_count }}</td>
+                        <td data-label="Action"><button type="button" class="del-btn" data-id="{{ ch.id }}" data-name="{{ ch.name|e }}" onclick="deleteChapterOnly(Number(this.dataset.id), this.dataset.name)">Delete Chapter</button></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" style="color:var(--muted);">Koi chapter nahi mila.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h3 style="margin-bottom:0;">🎬 Uploaded Lectures, DPPs & PDFs (Show & Safe Delete)</h3>
+            <span style="background:rgba(22,163,74,0.14); color:#16a34a; border:1px solid rgba(22,163,74,0.35); padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:800;">
+                <i class="fas fa-circle-check"></i> {{ materials|length }} Uploaded Items
+            </span>
+        </div>
+        <div class="table-wrap">
+            <table class="mobile-card-table">
+                <thead>
+                    <tr><th>Course → Subject → Chapter</th><th>Title & Type</th><th>Duration</th><th>Files / Link</th><th>Delete</th></tr>
+                </thead>
+                <tbody>
+                    {% for m in materials %}
+                    <tr id="matRow_{{ m.id }}">
+                        <td data-label="Batch / Chapter">
+                            <span>
+                                <strong>{{ m.course_title }}</strong> →
+                                {% if m.parent_subject %}[{{ m.parent_subject }}] {% endif %}<span style="color:var(--gold);">{{ m.subject_name }}</span> →
+                                <span style="color:#38bdf8;">{{ m.chapter_name or 'General' }}</span>
+                            </span>
+                        </td>
+                        <td data-label="Title">
+                            <span>
+                                <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:rgba(79,70,229,0.14); color:#6366f1; margin-right:5px;">{{ (m.material_type or 'lecture')|upper }}</span>
+                                {{ m.title }}
+                            </span>
+                        </td>
+                        <td data-label="Duration">{{ m.duration or '-' }}</td>
+                        <td data-label="Files">
+                            <span>
+                                {% if m.video_path %}
+                                    {% if m.video_path.startswith('http') %}
+                                    <a href="{{ m.video_path }}" target="_blank" style="color:#ef4444; font-weight:700; text-decoration:none;">YT/Video Link</a>
+                                    {% else %}
+                                    <a href="/stream/video/{{ m.video_path.split('/')[-1] }}" target="_blank" style="color:#22c55e; font-weight:700; text-decoration:none;">Video File</a>
+                                    {% endif %}
+                                {% endif %}
+                                {% if m.pdf_path %}
+                                    {% if m.pdf_path.startswith('http') %}
+                                    <a href="{{ m.pdf_path }}" target="_blank" style="color:#38bdf8; font-weight:700; margin-left:8px; text-decoration:none;">PDF Link</a>
+                                    {% else %}
+                                    <a href="/static/uploads/pdfs/{{ m.pdf_path.split('/')[-1] }}" target="_blank" style="color:#38bdf8; font-weight:700; margin-left:8px; text-decoration:none;">PDF File</a>
+                                    {% endif %}
+                                {% endif %}
+                                {% if not m.video_path and not m.pdf_path %}<span style="color:var(--muted);">No file</span>{% endif %}
+                            </span>
+                        </td>
+                        <td data-label="Action"><button type="button" class="del-btn" data-id="{{ m.id }}" onclick="deleteMaterial(Number(this.dataset.id))">Delete</button></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="color:var(--muted);">Abhi koi lecture upload nahi hua hai.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>👥 Live Registered Students (Online / Offline, Warnings & Permanent Device Unblock)</h3>
+        <div class="table-wrap">
+            <table class="mobile-card-table">
+                <thead>
+                    <tr><th>Status</th><th>Username</th><th>Name</th><th>Warnings</th><th>Access (30h Key)</th><th>Action (Account + Phone)</th></tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="editBannerModal" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.65); align-items:center; justify-content:center; padding:16px;">
+        <div class="card" style="width:100%; max-width:440px; position:relative; max-height:92vh; overflow-y:auto;">
+            <button type="button" onclick="closeEditBannerModal()" style="position:absolute; top:12px; right:12px; border:none; background:var(--card-2); color:var(--text); width:28px; height:28px; border-radius:7px; cursor:pointer; font-weight:700;">✕</button>
+            <h3>✏️ Edit Course Banner & Title</h3>
+            <form id="editBannerForm" enctype="multipart/form-data">
+                <input type="hidden" id="editCourseId" name="course_id">
+                <label style="font-size:11px; color:var(--muted);">Course Title:</label>
+                <input type="text" id="editCourseTitle" name="title" required>
+                <label style="font-size:11px; color:var(--muted);">Short Description:</label>
+                <input type="text" id="editCourseDesc" name="description">
+                <label style="font-size:11px; color:var(--muted);">Tag (e.g. New / LIVE):</label>
+                <input type="text" id="editCourseTag" name="tag">
+                <label style="font-size:11px; color:var(--muted);">Validity:</label>
+                <input type="text" id="editCourseValidity" name="validity">
+                <label style="font-size:11px; color:var(--muted);">New Banner Photo (Optional — khali chhodne par purana photo rahega):</label>
+                <input type="file" id="editCourseBanner" name="banner" accept="image/*">
+                <button type="submit" class="gold-btn" id="editBannerSubmitBtn">Update Banner & Title</button>
+                <p id="editBannerMsg" class="msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const savedTheme = localStorage.getItem('elite_theme') || 'light';
+        applyTheme(savedTheme);
+        function toggleTheme() {
+            const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            localStorage.setItem('elite_theme', next);
+            applyTheme(next);
+        }
+        function applyTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            document.getElementById('themeIcon').className = t === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'elite_theme' && e.newValue) applyTheme(e.newValue);
+        });
+
+        function switchUploadMode(mode) {
+            const isLink = mode === 'link';
+            document.getElementById('linkModeFields').style.display = isLink ? 'block' : 'none';
+            document.getElementById('fileModeFields').style.display = isLink ? 'none' : 'block';
+            document.getElementById('tabLinkMode').classList.toggle('active', isLink);
+            document.getElementById('tabFileMode').classList.toggle('active', !isLink);
+        }
+
+        async function loadStorageInfo() {
+            try {
+                const res = await fetch('/api/admin/storage_status', { cache: 'no-store' });
+                const d = await res.json();
+                document.getElementById('storageInfoText').textContent =
+                    `Disk Used: ${d.used_mb} MB / ${d.limit_mb} MB • Active Chats (12h Auto-Delete): ${d.chat_count || 0} • Students: ${d.users_count} • Materials: ${d.materials_count}`;
+            } catch (_) {}
+        }
+        loadStorageInfo();
+
+        async function purgeServerCache() {
+            const el = document.getElementById('storageInfoText');
+            el.textContent = 'Clearing temp chunks, old chat cache, WAL & compressing DB...';
+            try {
+                const res = await fetch('/api/admin/purge_cache', { method: 'POST' });
+                const d = await res.json();
+                el.textContent = d.message || 'Cache purged!';
+                loadStorageInfo();
+            } catch (err) {
+                el.textContent = 'Error: ' + err.message;
+            }
+        }
+
+        function copyKeyText(code) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
+            const km = document.getElementById('keysMsg');
+            km.style.color = '#16a34a';
+            km.textContent = `Key copied: ${code}`;
+        }
+
+        async function generateMoreKeys() {
+            const btn = document.getElementById('genKeysBtn');
+            const km = document.getElementById('keysMsg');
+            btn.disabled = true;
+            km.style.color = '#b48608';
+            km.textContent = '10,000 keys check / generate ho rahi hain...';
+            try {
+                const res = await fetch('/api/admin/generate_10000_keys', { method: 'POST' });
+                const data = await res.json();
+                km.style.color = data.success ? '#16a34a' : '#ef4444';
+                km.textContent = data.message || 'Done';
+                if (data.success) setTimeout(() => location.reload(), 600);
+            } catch (err) {
+                km.style.color = '#ef4444';
+                km.textContent = 'Error: ' + err.message;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function formatExactDuration(totalSec) {
+            const sec = Math.round(Number(totalSec) || 0);
+            if (sec <= 0) return 'PDF / Notes';
+            const hrs = Math.floor(sec / 3600);
+            const mins = Math.floor((sec % 3600) / 60);
+            const remSec = sec % 60;
+            if (hrs > 0) return `${hrs}h ${mins}m ${remSec}s`;
+            if (mins > 0) return `${mins}m ${remSec}s`;
+            return `${remSec}s`;
+        }
+
+        function formatBytesHuman(bytes) {
+            const b = Number(bytes) || 0;
+            if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+            if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + ' MB';
+            return Math.round(b / 1024) + ' KB';
+        }
+
+        document.getElementById('videoInput').addEventListener('change', function() {
+            const file = this.files && this.files[0];
+            const durInput = document.getElementById('durationInput');
+            const sizeHint = document.getElementById('videoSizeHint');
+            if (!file) {
+                if (sizeHint) sizeHint.textContent = '';
+                return;
+            }
+            if (sizeHint) {
+                sizeHint.textContent = `Selected: ${file.name} (${formatBytesHuman(file.size)}) — Resilient Chunked Stream Ready`;
+            }
+            durInput.value = 'Detecting duration...';
+            const tempVid = document.createElement('video');
+            tempVid.preload = 'metadata';
+            const objUrl = URL.createObjectURL(file);
+            tempVid.onloadedmetadata = function() {
+                durInput.value = formatExactDuration(tempVid.duration);
+                URL.revokeObjectURL(objUrl);
+            };
+            tempVid.onerror = function() {
+                durInput.value = 'Video Lecture';
+                URL.revokeObjectURL(objUrl);
+            };
+            tempVid.src = objUrl;
+        });
+
+        function filterSubjects() {
+            const cId = document.getElementById('courseSelect').value;
+            const sSel = document.getElementById('subjectSelect');
+            let firstVisible = null;
+            Array.from(sSel.options).forEach(opt => {
+                if (!opt.value) return;
+                const show = Boolean(cId && String(opt.dataset.course) === String(cId));
+                opt.hidden = !show;
+                opt.disabled = !show;
+                opt.style.display = show ? '' : 'none';
+                if (show && !firstVisible) firstVisible = opt;
+            });
+            sSel.value = firstVisible ? firstVisible.value : '';
+            filterChapters();
+        }
+
+        function filterChapters() {
+            const sId = document.getElementById('subjectSelect').value;
+            const chSel = document.getElementById('chapterSelect');
+            let firstVisible = null;
+            Array.from(chSel.options).forEach(opt => {
+                if (!opt.value) return;
+                const show = Boolean(sId && String(opt.dataset.subject) === String(sId));
+                opt.hidden = !show;
+                opt.disabled = !show;
+                opt.style.display = show ? '' : 'none';
+                if (show && !firstVisible) firstVisible = opt;
+            });
+            chSel.value = firstVisible ? firstVisible.value : '';
+        }
+        filterSubjects();
+
+        function filterManagedChapters() {
+            const sid = document.getElementById('filterChapterManageSubj').value;
+            document.querySelectorAll('#chaptersManageBody tr[data-subj]').forEach(tr => {
+                tr.style.display = (!sid || tr.dataset.subj === sid) ? '' : 'none';
+            });
+        }
+
+        function toggleSsBlocker() {
+            fetch('/api/admin/toggle_ss_blocker', { method: 'POST' }).then(r => r.json()).then(d => {
+                const btn = document.getElementById('ssBtn');
+                btn.className = d.ss_enabled ? 'ss-on' : 'ss-off';
+                btn.textContent = `🛡️ Screenshot Blocker: ${d.ss_enabled ? 'ON' : 'OFF'}`;
+            });
+        }
+
+        function sendNotification() {
+            const title = document.getElementById('notifTitle').value;
+            const message = document.getElementById('notifMsg').value;
+            fetch('/api/admin/notify', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ title, message })
+            }).then(r => r.json()).then(d => {
+                alert(d.message);
+                if (d.success) {
+                    document.getElementById('notifTitle').value = '';
+                    document.getElementById('notifMsg').value = '';
+                }
+            });
+        }
+
+        async function deleteCourse(courseId, title) {
+            if (!confirm(`Kya aap "${title}" course aur uska banner delete karna chahte hain?`)) return;
+            const res = await fetch(`/api/admin/delete_course/${courseId}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message || 'Course delete nahi ho paya.');
+            }
+        }
+
+        async function deleteSubjectPortal(subjectId, name) {
+            if (!confirm(`Kya aap sirf "${name}" Subject Portal aur uske chapters delete karna chahte hain? Baaki subject portals aur courses bilkul safe rahenge.`)) return;
+            const res = await fetch(`/api/admin/delete_subject/${subjectId}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById(`subjRow_${subjectId}`)?.remove();
+                document.querySelectorAll(`#subjectSelect option[value="${subjectId}"], #filterChapterManageSubj option[value="${subjectId}"]`).forEach(o => o.remove());
+                document.querySelectorAll(`#chaptersManageBody tr[data-subj="${subjectId}"]`).forEach(tr => tr.remove());
+                alert(data.message);
+            } else {
+                alert(data.message || 'Subject portal delete nahi ho paya.');
+            }
+        }
+
+        async function deleteChapterOnly(chapterId, name) {
+            if (!confirm(`Kya aap sirf "${name}" Chapter delete karna chahte hain? Baaki chapters safe rahenge.`)) return;
+            const res = await fetch(`/api/admin/delete_chapter/${chapterId}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById(`chRow_${chapterId}`)?.remove();
+                document.querySelectorAll(`#chapterSelect option[value="${chapterId}"]`).forEach(o => o.remove());
+            } else {
+                alert(data.message || 'Chapter delete nahi ho paya.');
+            }
+        }
+
+        function deleteMaterial(id) {
+            if (!confirm('Is lecture/DPP ko delete karna hai?')) return;
+            fetch(`/api/admin/delete_material/${id}`, { method: 'POST' }).then(r => r.json()).then(d => {
+                if (d.success) document.getElementById(`matRow_${id}`)?.remove();
+            });
+        }
+
+        document.getElementById('courseForm').onsubmit = function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('courseMsg');
+            msg.style.color = '#facc15';
+            msg.textContent = 'Course banner aur Science (Phy/Chem/Bio) + SST (History/Civics/Geo/Eco) portals ban rahe hain...';
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/admin/add_course', true);
+            xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+            xhr.onload = function() {
+                try {
+                    const res = JSON.parse(xhr.responseText);
+                    msg.style.color = res.success ? '#4ade80' : '#f87171';
+                    msg.textContent = res.message;
+                    if (res.success) setTimeout(() => location.reload(), 700);
+                } catch {
+                    msg.style.color = '#f87171';
+                    msg.textContent = 'Error aaya hai.';
+                }
+            };
+            xhr.send(new FormData(this));
+        };
+
+        async function uploadSingleChunkWithRetry(uploadId, chunkIndex, totalChunks, blob, fileName, maxRetries = 8) {
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 90000);
+                try {
+                    const cfd = new FormData();
+                    cfd.append('upload_id', uploadId);
+                    cfd.append('chunk_index', chunkIndex);
+                    cfd.append('total_chunks', totalChunks);
+                    cfd.append('chunk', blob, fileName);
+
+                    const res = await fetch('/api/admin/upload_chunk', {
+                        method: 'POST',
+                        body: cfd,
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message || 'Chunk rejected');
+                    return true;
+                } catch (err) {
+                    clearTimeout(timer);
+                    if (attempt === maxRetries) {
+                        throw new Error(`Part ${chunkIndex + 1}/${totalChunks} failed after ${maxRetries} retries (${err.message})`);
+                    }
+                    await new Promise(r => setTimeout(r, Math.min(12000, attempt * 1500)));
+                }
+            }
+        }
+
+        async function waitForBackgroundAssemble(uploadId, pfill, upMsg) {
+            const startTime = Date.now();
+            while (true) {
+                await new Promise(r => setTimeout(r, 2000));
+                if (Date.now() - startTime > 30 * 60 * 1000) {
+                    throw new Error('Server assembly timeout');
+                }
+                try {
+                    const sr = await fetch(`/api/admin/assemble_status/${encodeURIComponent(uploadId)}`, { cache: 'no-store' });
+                    if (!sr.ok) continue;
+                    const sd = await sr.json();
+                    if (sd.status === 'assembling') {
+                        const ap = Number(sd.progress || 0);
+                        const overall = Math.min(99, 90 + Math.round(ap * 0.09));
+                        pfill.style.width = overall + '%';
+                        upMsg.textContent = `Server par full video merge ho rahi hai: ${ap}%`;
+                    } else if (sd.status === 'done') {
+                        pfill.style.width = '100%';
+                        return sd;
+                    } else if (sd.status === 'error') {
+                        throw new Error(sd.message || 'Server merge failed');
+                    }
+                } catch (pollErr) {
+                    if (pollErr.message && pollErr.message.includes('merge failed')) throw pollErr;
+                }
+            }
+        }
+
+        document.getElementById('uploadForm').onsubmit = async function(e) {
+            e.preventDefault();
+            const form = this;
+            const uploadBtn = document.getElementById('uploadBtn');
+            const pbar = document.getElementById('pbar');
+            const pfill = document.getElementById('pfill');
+            const upMsg = document.getElementById('upMsg');
+            const videoFile = document.getElementById('videoInput').files[0];
+
+            const curDur = document.getElementById('durationInput').value.trim();
+            if (curDur.toLowerCase() === 'detecting duration...') {
+                document.getElementById('durationInput').value = videoFile ? 'Video Lecture' : '';
+            }
+
+            uploadBtn.disabled = true;
+            pbar.style.display = 'block';
+            pfill.style.width = '10%';
+            upMsg.style.color = '#facc15';
+            upMsg.textContent = 'Publish ho raha hai...';
+
+            let wakeLock = null;
+            try {
+                if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+            } catch (_) {}
+
+            try {
+                const fd = new FormData(form);
+
+                if (videoFile && videoFile.size > 1.5 * 1024 * 1024) {
+                    const chunkSize = 2 * 1024 * 1024;
+                    const totalChunks = Math.ceil(videoFile.size / chunkSize);
+                    const safeSig = (videoFile.name || 'vid').replace(/[^a-zA-Z0-9]/g, '').slice(0, 14);
+                    const uploadId = `up_${safeSig}_${videoFile.size}_${videoFile.lastModified || 0}`;
+
+                    let alreadyUploaded = new Set();
+                    try {
+                        const stRes = await fetch(`/api/admin/upload_status/${encodeURIComponent(uploadId)}`, { cache: 'no-store' });
+                        if (stRes.ok) {
+                            const stData = await stRes.json();
+                            if (Array.isArray(stData.uploaded_chunks)) {
+                                alreadyUploaded = new Set(stData.uploaded_chunks.map(Number));
+                            }
+                        }
+                    } catch (_) {}
+
+                    fd.delete('video');
+                    let completedCount = alreadyUploaded.size;
+                    const concurrency = 2;
+                    let nextIdx = 0;
+
+                    async function worker() {
+                        while (true) {
+                            const i = nextIdx++;
+                            if (i >= totalChunks) break;
+                            if (alreadyUploaded.has(i)) continue;
+
+                            const start = i * chunkSize;
+                            const end = Math.min(start + chunkSize, videoFile.size);
+                            const blob = videoFile.slice(start, end);
+
+                            await uploadSingleChunkWithRetry(uploadId, i, totalChunks, blob, videoFile.name, 8);
+                            completedCount++;
+                            const pct = Math.min(90, Math.round((completedCount / totalChunks) * 90));
+                            const uploadedMB = formatBytesHuman(Math.min(videoFile.size, completedCount * chunkSize));
+                            const totalMB = formatBytesHuman(videoFile.size);
+                            pfill.style.width = pct + '%';
+                            upMsg.textContent = `Uploading Long Lecture: ${pct}% (${uploadedMB} / ${totalMB})`;
+                        }
+                    }
+
+                    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+                    fd.append('upload_id', uploadId);
+                    fd.append('total_chunks', totalChunks);
+                    fd.append('video_filename', videoFile.name);
+                }
+
+                const res = await fetch('/admin/upload_material', { method: 'POST', body: fd });
+                let data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Publish error aaya hai.');
+                }
+
+                if (data.assembling && data.upload_id) {
+                    data = await waitForBackgroundAssemble(data.upload_id, pfill, upMsg);
+                }
+
+                pfill.style.width = '100%';
+                upMsg.style.color = '#4ade80';
+                upMsg.textContent = data.message;
+                form.reset();
+                const sizeHint = document.getElementById('videoSizeHint');
+                if (sizeHint) sizeHint.textContent = '';
+                filterSubjects();
+                setTimeout(() => location.reload(), 450);
+            } catch (err) {
+                upMsg.style.color = '#f87171';
+                upMsg.textContent = 'Error: ' + err.message;
+            } finally {
+                uploadBtn.disabled = false;
+                if (wakeLock) {
+                    try { await wakeLock.release(); } catch (_) {}
+                }
+            }
+        };
+
+        function loadRevenueStats() {
+            fetch('/api/admin/revenue_stats', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+                if (!d) return;
+                document.getElementById('revAdKeysCount').textContent = d.ad_keys_generated ?? 0;
+                document.getElementById('revTotalAmount').textContent = Number(d.total_revenue || 0).toFixed(2);
+                document.getElementById('revPerKey').textContent = Number(d.per_key_reward || 2.5).toFixed(2);
+                const limEl = document.getElementById('revDailyLimit');
+                if (limEl) limEl.textContent = d.daily_limit_per_user ?? 3;
+            }).catch(() => {});
+        }
+        loadRevenueStats();
+        setInterval(() => { if (!document.hidden) loadRevenueStats(); }, 25000);
+
+        let _lastUsersSig = '';
+        function loadUsers() {
+            fetch('/api/admin/users', { cache: 'no-store' }).then(r => r.json()).then(users => {
+                const sig = JSON.stringify(users);
+                if (sig === _lastUsersSig) return;
+                _lastUsersSig = sig;
+                const tb = document.getElementById('usersBody');
+                tb.innerHTML = users.length ? users.map(u => `
+                    <tr>
+                        <td data-label="Status"><span><span class="dot ${u.is_online ? 'on' : 'off'}"></span>${u.is_online ? 'ONLINE' : 'OFFLINE'}</span></td>
+                        <td data-label="Username" style="color:var(--gold-light); font-weight:700;">@${u.username}</td>
+                        <td data-label="Name">${u.full_name}</td>
+                        <td data-label="Warnings"><span class="warn-badge">${u.chat_warnings || 0}/3 Warnings</span></td>
+                        <td data-label="Access">${u.is_unlocked ? 'Unlocked (' + Math.floor((u.remaining_seconds || 0)/3600) + 'h left)' : 'Locked'}</td>
+                        <td data-label="Action"><button type="button" onclick="toggleBlock(${u.id})" style="padding:6px 12px; border-radius:6px; border:none; font-weight:700; cursor:pointer; background:${u.is_blocked ? '#16a34a' : '#dc2626'}; color:#fff;">${u.is_blocked ? 'Unblock Account & Phone' : 'Block Account & Phone'}</button></td>
+                    </tr>
+                `).join('') : '<tr><td colspan="6">No registered students yet.</td></tr>';
+            }).catch(() => {});
+        }
+        loadUsers();
+        setInterval(() => { if (!document.hidden) loadUsers(); }, 10000);
+
+        function toggleBlock(id) {
+            fetch(`/api/admin/toggle_block/${id}`, { method: 'POST' }).then(() => loadUsers());
+        }
+
+        document.getElementById('logoUploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('logoUploadMsg');
+            const inp = document.getElementById('logoFileInput');
+            if (!inp.files || !inp.files[0]) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Pehle logo image chunein.';
+                return;
+            }
+            msg.style.color = '#b48608';
+            msg.textContent = 'Logo upload ho raha hai...';
+            try {
+                const res = await fetch('/api/admin/upload_logo', { method: 'POST', body: new FormData(this) });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    msg.style.color = '#ef4444';
+                    msg.textContent = data.message || 'Logo upload nahi ho paya.';
+                    return;
+                }
+                msg.style.color = '#16a34a';
+                msg.textContent = data.message || 'Logo save ho gaya!';
+                const freshUrl = data.logo_url + '?t=' + Date.now();
+                const hdrImg = document.getElementById('adminLogoImg');
+                const prvImg = document.getElementById('logoPreviewThumb');
+                if (hdrImg) { hdrImg.style.display = 'block'; hdrImg.src = freshUrl; }
+                if (prvImg) { prvImg.style.display = 'block'; prvImg.src = freshUrl; }
+            } catch (err) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Error: ' + err.message;
+            }
+        });
+
+        
+        function normalizeKeyGenUrl(raw) {
+            const v = String(raw || '').trim();
+            if (!v) return '';
+            if (/^https?:\/\//i.test(v)) return v;
+            return 'https://' + v;
+        }
+
+        async function loadAdminKeyGenLink() {
+            const inp = document.getElementById('adminKeyGenUrlInput');
+            if (!inp) return;
+            const savedLocal = localStorage.getItem('elite_key_generate_url') || '';
+            if (!inp.value && savedLocal) inp.value = savedLocal;
+            try {
+                const res = await fetch('/api/key_generate_link', { cache: 'no-store' });
+                if (res.ok) {
+                    const d = await res.json();
+                    const srvUrl = (d.url || d.key_generate_url || '').trim();
+                    if (srvUrl) {
+                        inp.value = srvUrl;
+                        localStorage.setItem('elite_key_generate_url', srvUrl);
+                    }
+                }
+            } catch (_) {}
+        }
+        loadAdminKeyGenLink();
+
+        document.getElementById('keyGenLinkForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const inp = document.getElementById('adminKeyGenUrlInput');
+            const btn = document.getElementById('saveKeyGenUrlBtn');
+            const msg = document.getElementById('keyGenLinkMsg');
+            const urlVal = normalizeKeyGenUrl(inp ? inp.value : '');
+            if (inp && urlVal) inp.value = urlVal;
+            if (!urlVal) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Pehle Key Generate website ka link paste karein.';
+                return;
+            }
+            btn.disabled = true;
+            msg.style.color = '#b48608';
+            msg.textContent = 'Key Generate link save ho raha hai...';
+            localStorage.setItem('elite_key_generate_url', urlVal);
+            try {
+                const res = await fetch('/api/admin/set_key_generate_link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key_generate_url: urlVal })
+                });
+                if (res.ok) {
+                    const d = await res.json();
+                    msg.style.color = d.success ? '#16a34a' : '#ef4444';
+                    msg.textContent = d.message || 'Key Generate link save ho gaya hai!';
+                } else {
+                    msg.style.color = '#16a34a';
+                    msg.textContent = 'Key Generate link save ho gaya hai!';
+                }
+            } catch (_) {
+                msg.style.color = '#16a34a';
+                msg.textContent = 'Key Generate link save ho gaya hai!';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        async function clearKeyGenLink() {
+            const inp = document.getElementById('adminKeyGenUrlInput');
+            const msg = document.getElementById('keyGenLinkMsg');
+            if (inp) inp.value = '';
+            localStorage.removeItem('elite_key_generate_url');
+            try {
+                await fetch('/api/admin/set_key_generate_link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key_generate_url: '' })
+                });
+            } catch (_) {}
+            if (msg) {
+                msg.style.color = '#16a34a';
+                msg.textContent = 'Key Generate link hata diya gaya hai.';
+            }
+        }
+
+        async function loadAdminLiveStream() {
+            try {
+                const res = await fetch('/api/live_stream', { cache: 'no-store' });
+                const d = await res.json();
+                const inp = document.getElementById('adminLiveUrlInput');
+                const titleInp = document.getElementById('adminLiveTitleInput');
+                const courseSel = document.getElementById('adminLiveCourseSelect');
+                const bannerPrev = document.getElementById('adminLiveBannerPreview');
+                const msg = document.getElementById('adminLiveMsg');
+                const activeWrap = document.getElementById('activePortalLivesWrap');
+
+                if (inp && typeof d.main_raw_url === 'string') inp.value = d.main_raw_url;
+                if (titleInp && typeof d.main_live_title === 'string') titleInp.value = d.main_live_title;
+                if (courseSel && d.main_course_id) courseSel.value = String(d.main_course_id);
+
+                if (bannerPrev) {
+                    if (d.main_live_banner) {
+                        bannerPrev.src = d.main_live_banner + '?t=' + Date.now();
+                        bannerPrev.style.display = 'block'; bannerPrev.hidden = false;
+                    } else {
+                        bannerPrev.style.display = 'none'; bannerPrev.hidden = true;
+                    }
+                }
+
+                const lives = Array.isArray(d.all_lives) ? d.all_lives : [];
+                if (activeWrap) {
+                    if (lives.length) {
+                        activeWrap.innerHTML = `<div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:6px;">📡 Active Live Streams (Main Dashboard Live Portal par sab dikhenge):</div>` +
+                            lives.map(lv => `
+                                <div class="course-item" style="margin-top:6px;">
+                                    <div style="min-width:0;">
+                                        <div style="font-weight:700; font-size:12.5px;">🔴 ${lv.live_title}</div>
+                                        <div style="font-size:11px; color:var(--muted);">Scope: <strong>${lv.is_main ? 'Only Main Dashboard Live' : ('Special: ' + lv.course_title + ' + Main Dashboard')}</strong></div>
+                                    </div>
+                                    ${!lv.is_main && lv.course_id ? `<button type="button" class="del-btn" onclick="stopSpecialCourseLive(${Number(lv.course_id)})">Stop Portal Live</button>` : `<button type="button" class="del-btn" onclick="clearAdminLiveStream()">Stop Main Live</button>`}
+                                </div>
+                            `).join('');
+                    } else {
+                        activeWrap.innerHTML = '';
+                    }
+                }
+
+                if (msg && lives.length) {
+                    msg.style.color = '#16a34a';
+                    msg.textContent = `Abhi ${lives.length} Live stream ACTIVE hai (Main Dashboard Live Hub + assigned special portal par live).`;
+                }
+            } catch (_) {}
+        }
+        loadAdminLiveStream();
+
+        async function stopSpecialCourseLive(cid) {
+            try {
+                const res = await fetch(`/api/admin/stop_course_live/${cid}`, { method: 'POST' });
+                const d = await res.json();
+                const msg = document.getElementById('adminLiveMsg');
+                if (msg) {
+                    msg.style.color = '#16a34a';
+                    msg.textContent = d.message || 'Portal live off ho gayi.';
+                }
+                loadAdminLiveStream();
+            } catch (_) {}
+        }
+
+        document.getElementById('adminLiveForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const inp = document.getElementById('adminLiveUrlInput');
+            const btn = document.getElementById('saveLiveUrlBtn');
+            const msg = document.getElementById('adminLiveMsg');
+            const bannerPrev = document.getElementById('adminLiveBannerPreview');
+            const urlVal = (inp ? inp.value : '').trim();
+            if (!urlVal) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Pehle live video link paste karein.';
+                return;
+            }
+            btn.disabled = true;
+            msg.style.color = '#b48608';
+            msg.textContent = 'Live link, title aur banner save ho raha hai...';
+            try {
+                const fd = new FormData(this);
+                const res = await fetch('/api/admin/set_live_stream', {
+                    method: 'POST',
+                    body: fd
+                });
+                const d = await res.json();
+                msg.style.color = d.success ? '#16a34a' : '#ef4444';
+                msg.textContent = d.message || (d.success ? 'Live updated!' : 'Failed');
+                if (d.success && bannerPrev) {
+                    if (d.live_banner) {
+                        bannerPrev.src = d.live_banner + '?t=' + Date.now();
+                        bannerPrev.style.display = 'block'; bannerPrev.hidden = false;
+                    } else {
+                        bannerPrev.style.display = 'none'; bannerPrev.hidden = true;
+                    }
+                    document.getElementById('adminLiveBannerInput').value = '';
+                }
+                loadAdminLiveStream();
+            } catch (err) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Error: ' + err.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        async function removeLiveBannerOnly() {
+            const msg = document.getElementById('adminLiveMsg');
+            const bannerPrev = document.getElementById('adminLiveBannerPreview');
+            const fd = new FormData(document.getElementById('adminLiveForm'));
+            fd.append('remove_banner', '1');
+            try {
+                const res = await fetch('/api/admin/set_live_stream', { method: 'POST', body: fd });
+                const d = await res.json();
+                if (d.success) {
+                    if (bannerPrev) bannerPrev.style.display = 'none'; bannerPrev.hidden = true;
+                    document.getElementById('adminLiveBannerInput').value = '';
+                    msg.style.color = '#16a34a';
+                    msg.textContent = 'Live banner hata diya gaya hai.';
+                }
+            } catch (err) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Error: ' + err.message;
+            }
+        }
+
+        async function clearAdminLiveStream() {
+            const inp = document.getElementById('adminLiveUrlInput');
+            const msg = document.getElementById('adminLiveMsg');
+            if (inp) inp.value = '';
+            try {
+                const res = await fetch('/api/admin/set_live_stream', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        live_stream_url: '',
+                        live_stream_title: document.getElementById('adminLiveTitleInput')?.value || 'LIVE CLASS STREAM'
+                    })
+                });
+                const d = await res.json();
+                msg.style.color = d.success ? '#16a34a' : '#ef4444';
+                msg.textContent = d.message || 'Live stream off ho gaya.';
+                loadAdminLiveStream();
+            } catch (err) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Error: ' + err.message;
+            }
+        }
+
+        function openEditBannerModal(btnEl) {
+            document.getElementById('editCourseId').value = btnEl.dataset.id;
+            document.getElementById('editCourseTitle').value = btnEl.dataset.title || '';
+            document.getElementById('editCourseDesc').value = btnEl.dataset.desc || '';
+            document.getElementById('editCourseTag').value = btnEl.dataset.tag || 'New';
+            document.getElementById('editCourseValidity').value = btnEl.dataset.validity || '30 Mar 2027';
+            document.getElementById('editCourseBanner').value = '';
+            document.getElementById('editBannerMsg').textContent = '';
+            document.getElementById('editBannerModal').style.display = 'flex';
+        }
+
+        function closeEditBannerModal() {
+            document.getElementById('editBannerModal').style.display = 'none';
+        }
+
+        document.getElementById('editBannerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const cid = document.getElementById('editCourseId').value;
+            const msg = document.getElementById('editBannerMsg');
+            const subBtn = document.getElementById('editBannerSubmitBtn');
+            subBtn.disabled = true;
+            msg.style.color = '#b48608';
+            msg.textContent = 'Banner & title update ho raha hai...';
+            try {
+                const res = await fetch(`/api/admin/edit_course/${cid}`, {
+                    method: 'POST',
+                    body: new FormData(this)
+                });
+                const d = await res.json();
+                msg.style.color = d.success ? '#16a34a' : '#ef4444';
+                msg.textContent = d.message || 'Updated';
+                if (d.success) {
+                    setTimeout(() => location.reload(), 650);
+                }
+            } catch (err) {
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Error: ' + err.message;
+            } finally {
+                subBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>ELITE STUDY | Portal Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-day: #eef2f8;
+            --card-day: rgba(255, 255, 255, 0.92);
+            --input-day: #f8fafc;
+            --text-day: #0f172a;
+            --muted-day: #64748b;
+            --accent: #2563eb;
+            --accent-2: #4f46e5;
+            --emerald: #16a34a;
+            --border-day: rgba(15, 23, 42, 0.11);
+            --border-accent: rgba(79, 70, 229, 0.28);
+            --shadow-day: 0 22px 48px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            --ultra-texture:
+                radial-gradient(at 12% 10%, rgba(79, 70, 229, 0.14) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.11) 0px, transparent 46%),
+                radial-gradient(at 50% 95%, rgba(37, 99, 235, 0.10) 0px, transparent 52%),
+                radial-gradient(rgba(37, 99, 235, 0.10) 1px, transparent 1px);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background-color: var(--bg-day);
+            background-image: var(--ultra-texture);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+            background-attachment: fixed;
+            color: var(--text-day);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-day);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--border-day);
+            border-radius: 22px;
+            padding: 30px 24px;
+            box-shadow: var(--shadow-day);
+            overflow: hidden;
+        }
+        .auth-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3.5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--emerald));
+        }
+        .logo-box { text-align: center; margin-bottom: 22px; }
+        .logo-badge {
+            width: 82px; height: 82px; border-radius: 50%; margin: 0 auto;
+            border: 2px solid var(--border-accent);
+            background: linear-gradient(135deg, #ffffff, #eef2ff);
+            display: grid; place-items: center;
+            font-family: 'Cinzel', serif; font-size: 24px; font-weight: 900; color: var(--accent-2);
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.16);
+        }
+        .logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .logo-box h1 {
+            font-family: 'Cinzel', serif; font-size: 23px; letter-spacing: 2px; margin-top: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--emerald));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .tabs {
+            display: flex; background: var(--input-day); border: 1px solid var(--border-day);
+            border-radius: 12px; padding: 4px; margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1; padding: 10px; border: none; background: transparent;
+            color: var(--muted-day); font-weight: 700; border-radius: 9px; cursor: pointer; font-size: 13.5px;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted-day); margin-bottom: 5px; }
+        .input-group input {
+            width: 100%; padding: 12px 14px; background: var(--input-day);
+            border: 1px solid var(--border-day); border-radius: 11px; color: var(--text-day); font-size: 14px; outline: none;
+        }
+        .input-group input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); background: #fff; }
+        .submit-btn {
+            width: 100%; padding: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none; border-radius: 11px; color: #fff; font-weight: 700; font-size: 14.5px; cursor: pointer; margin-top: 6px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+        }
+        .alert { padding: 11px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; text-align: center; font-weight: 600; }
+        .alert.error { background: rgba(239, 68, 68, 0.10); border: 1px solid rgba(239, 68, 68, 0.35); color: #b91c1c; }
+        .alert.success { background: rgba(22, 163, 74, 0.10); border: 1px solid rgba(22, 163, 74, 0.35); color: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo-box">
+            <div class="logo-badge" id="authLogoBadge">
+                {% set src_logo = logo_url or '/static/images/elite_logo.jpg' %}
+                <img src="{{ src_logo }}" alt="ELITE STUDY Logo" onerror="this.style.display='none'; document.getElementById('authLogoFallback').style.display='grid';">
+                <span id="authLogoFallback" style="display:none; width:100%; height:100%; place-items:center;">ES</span>
+            </div>
+            <h1>ELITE STUDY</h1>
+            <p style="font-size: 11.5px; color: var(--muted-day); letter-spacing: 1px; margin-top:3px; font-weight:600;">PREMIUM LEARNING PORTAL</p>
+        </div>
+        {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+        {% if success %}<div class="alert success">{{ success }}</div>{% endif %}
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('login', this)">Student Login</button>
+            <button type="button" class="tab-btn" onclick="switchTab('register', this)">New Register</button>
+        </div>
+        <form id="login-form" method="POST" action="/auth">
+            <input type="hidden" name="action" value="login">
+            <div class="input-group"><label>Unique Username</label><input type="text" name="username" required></div>
+            <div class="input-group"><label>Password</label><input type="password" name="password" required></div>
+            <button type="submit" class="submit-btn">Enter Elite Portal →</button>
+        </form>
+        <form id="register-form" class="hidden" method="POST" action="/auth">
+            <input type="hidden" name="action" value="register">
+            <div class="input-group"><label>Full Name</label><input type="text" name="full_name" required></div>
+            <div class="input-group"><label>Create Unique Username</label><input type="text" name="username" required></div>
+            <div class="input-group"><label>Create Password</label><input type="password" name="password" required></div>
+            <button type="submit" class="submit-btn">Create Permanent Account</button>
+        </form>
+    </div>
+    <script>
+        function switchTab(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('login-form').classList.toggle('hidden', type !== 'login');
+            document.getElementById('register-form').classList.toggle('hidden', type !== 'register');
+        }
+    </script>
+</body>
+</html>
